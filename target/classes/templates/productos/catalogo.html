@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechMart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" th:href="@{/}">
+        <img th:src="@{/images/web-express-logo.png}" alt="Tienda Web Express" />
+        Tienda Web Express
+      </a>
+      <nav class="nav">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/productos}">Catalogo</a>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Coleccion TechMart</p>
+          <h1>Productos</h1>
+          <p>
+            Una seleccion simple de accesorios, articulos de uso diario y equipo
+            para moverte mejor.
+          </p>
+        </div>
+      </section>
+
+      <div class="flash success" th:if="${success}" th:text="${success}"></div>
+      <div class="flash error" th:if="${error}" th:text="${error}"></div>
+
+      <form class="filters" method="get" th:action="@{/productos}">
+        <input
+          type="search"
+          name="q"
+          placeholder="Buscar producto"
+          th:value="${q}"
+        />
+        <select name="categoriaId">
+          <option value="">Todas las categorias</option>
+          <option
+            th:each="categoria : ${categorias}"
+            th:value="${categoria.id}"
+            th:selected="${categoria.id == categoriaId}"
+            th:text="${categoria.nombre}"
+          >
+            Categoria
+          </option>
+        </select>
+        <button class="button" type="submit">Filtrar</button>
+      </form>
+
+      <section class="product-grid" th:if="${!productos.isEmpty()}">
+        <article class="product-card" th:each="producto : ${productos}">
+          <a
+            class="product-media"
+            th:href="@{/productos/{id}(id=${producto.id})}"
+          >
+            <img
+              th:if="${producto.imagen != null}"
+              th:src="@{/images/products/{image}(image=${producto.imagen})}"
+              th:alt="${producto.nombre}"
+            />
+            <span
+              th:unless="${producto.imagen != null}"
+              th:text="${#strings.substring(producto.nombre,0,1)}"
+              >T</span
+            >
+          </a>
+          <div class="product-body">
+            <p class="category" th:text="${producto.categoria.nombre}">
+              Categoria
+            </p>
+            <h2 th:text="${producto.nombre}">Producto</h2>
+            <div class="product-footer">
+              <strong
+                th:text="${'$' + #numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}"
+                >$0.00</strong
+              >
+            </div>
+            <a
+              class="button primary full"
+              th:href="@{/productos/{id}(id=${producto.id})}"
+              >Ver detalle</a
+            >
+          </div>
+        </article>
+      </section>
+
+      <section class="empty-state" th:if="${productos.isEmpty()}">
+        <h2>No hay productos para mostrar</h2>
+        <p>No encontramos productos para los filtros seleccionados.</p>
+        <a class="button primary" th:href="@{/productos}"
+          >Ver catalogo completo</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

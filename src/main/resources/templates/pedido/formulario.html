@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitar producto | TechMart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+    <style>
+      .order-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 32px;
+      }
+      .order-form label {
+        margin-bottom: 0;
+      }
+      .order-form input[readonly] {
+        background: var(--surface-container-low);
+        cursor: default;
+      }
+
+      .popup-dialog {
+        border: 0;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 24px 64px rgba(27, 27, 30, 0.18);
+        max-width: 480px;
+        padding: 0;
+        width: 100%;
+      }
+      .popup-dialog::backdrop {
+        background: rgba(27, 27, 30, 0.45);
+      }
+      .popup-card {
+        padding: 32px;
+      }
+      .popup-card h2 {
+        font-family: "Plus Jakarta Sans", Inter, sans-serif;
+        font-size: 24px;
+        margin: 0 0 8px;
+      }
+      .popup-card > p {
+        color: var(--on-surface-variant);
+        margin: 0 0 24px;
+      }
+      .popup-details {
+        background: var(--surface-container-low);
+        border-radius: var(--radius);
+        margin-bottom: 24px;
+        padding: 16px;
+      }
+      .popup-details p {
+        margin: 6px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" th:href="@{/}">
+        <img th:src="@{/images/web-express-logo.png}" alt="Tienda Web Express" />
+        Tienda Web Express
+      </a>
+      <nav class="nav">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/productos}">Catalogo</a>
+      </nav>
+    </header>
+
+    <main class="shell narrow">
+      <a class="back-link" th:href="@{/productos/{id}(id=${producto.id})}">
+        Volver al producto
+      </a>
+
+      <h1>Solicitar producto</h1>
+
+      <form
+        id="orderForm"
+        class="order-form"
+        method="post"
+        th:action="@{/pedido}"
+        novalidate
+      >
+        <label for="nombre">Nombre completo</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          placeholder="Ej: Juan Perez"
+          required
+        />
+
+        <label for="email">Correo electronico</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="Ej: juan@correo.com"
+          required
+        />
+
+        <label>Producto seleccionado</label>
+        <input type="text" th:value="${producto.nombre}" readonly />
+        <input type="hidden" name="productoId" th:value="${producto.id}" />
+
+        <label for="cantidad">Cantidad</label>
+        <input
+          id="cantidad"
+          type="number"
+          name="cantidad"
+          min="1"
+          th:max="${producto.stock}"
+          th:value="${cantidad}"
+          required
+        />
+
+        <label for="comentario">Comentario o direccion</label>
+        <textarea
+          id="comentario"
+          name="comentario"
+          rows="4"
+          placeholder="Direccion de envio, instrucciones especiales, etc."
+        ></textarea>
+
+        <div id="formErrors" class="flash error" style="display: none"></div>
+
+        <button class="button primary full" type="submit">
+          Enviar solicitud
+        </button>
+      </form>
+
+      <dialog id="successDialog" class="popup-dialog">
+        <div class="popup-backdrop"></div>
+        <div class="popup-card">
+          <h2>Solicitud enviada</h2>
+          <p>Nos pondremos en contacto pronto.</p>
+          <div class="popup-details">
+            <p><strong>Nombre:</strong> <span id="popupNombre"></span></p>
+            <p><strong>Email:</strong> <span id="popupEmail"></span></p>
+            <p><strong>Producto:</strong> <span id="popupProducto"></span></p>
+            <p><strong>Cantidad:</strong> <span id="popupCantidad"></span></p>
+            <p id="popupComentarioRow">
+              <strong>Comentario:</strong> <span id="popupComentario"></span>
+            </p>
+          </div>
+          <button class="button primary full" id="popupClose" type="button">
+            Cerrar
+          </button>
+        </div>
+      </dialog>
+    </main>
+
+    <script th:src="@{/js/validacion.js}"></script>
+  </body>
+</html>

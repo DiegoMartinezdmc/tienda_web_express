@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${producto.nombre} + ' | TechMart'">
+      Producto | TechMart
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" th:href="@{/}">
+        <img th:src="@{/images/web-express-logo.png}" alt="Tienda Web Express" />
+        Tienda Web Express
+      </a>
+      <nav class="nav">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/productos}">Catalogo</a>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <div class="flash success" th:if="${success}" th:text="${success}"></div>
+      <div class="flash error" th:if="${error}" th:text="${error}"></div>
+
+      <section class="detail">
+        <div class="detail-media">
+          <img
+            th:if="${producto.imagen != null}"
+            th:src="@{/images/products/{image}(image=${producto.imagen})}"
+            th:alt="${producto.nombre}"
+          />
+          <span
+            th:unless="${producto.imagen != null}"
+            th:text="${#strings.substring(producto.nombre,0,1)}"
+            >T</span
+          >
+        </div>
+        <div class="detail-body">
+          <a class="back-link" th:href="@{/productos}">Volver al catalogo</a>
+          <p class="category" th:text="${producto.categoria.nombre}">
+            Categoria
+          </p>
+          <h1 th:text="${producto.nombre}">Producto</h1>
+          <p
+            class="description large"
+            th:text="${producto.descripcion ?: 'Sin descripcion disponible.'}"
+          >
+            Descripcion
+          </p>
+          <div class="price-line">
+            <strong th:text="${#numbers.formatCurrency(producto.precio)}"
+              >$0.00</strong
+            >
+            <span th:text="${producto.stock + ' unidades disponibles'}"
+              >Stock</span
+            >
+          </div>
+          <form
+            class="purchase-form"
+            method="get"
+            th:action="@{/pedido/nuevo/{id}(id=${producto.id})}"
+          >
+            <label for="cantidad">Cantidad</label>
+            <input
+              id="cantidad"
+              type="number"
+              name="cantidad"
+              min="1"
+              th:max="${producto.stock}"
+              value="1"
+            />
+            <button
+              class="button primary"
+              type="submit"
+              th:disabled="${producto.stock == 0}"
+            >
+              Solicitar producto
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

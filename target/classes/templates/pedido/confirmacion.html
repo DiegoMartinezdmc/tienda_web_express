@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solicitud enviada | TechMart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" th:href="@{/css/app.css}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" th:href="@{/}">
+        <img th:src="@{/images/web-express-logo.png}" alt="Tienda Web Express" />
+        Tienda Web Express
+      </a>
+      <nav class="nav">
+        <a th:href="@{/}">Inicio</a>
+        <a th:href="@{/productos}">Catalogo</a>
+      </nav>
+    </header>
+
+    <main class="shell narrow">
+      <div class="flash success">
+        Solicitud enviada correctamente. Nos pondremos en contacto pronto.
+      </div>
+
+      <div class="cart-panel" style="padding: 24px">
+        <h2 style="margin: 0 0 16px">Resumen de tu solicitud</h2>
+        <p><strong>Nombre:</strong> <span th:text="${nombre}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${email}"></span></p>
+        <p>
+          <strong>Producto:</strong> <span th:text="${producto.nombre}"></span>
+        </p>
+        <p><strong>Cantidad:</strong> <span th:text="${cantidad}"></span></p>
+        <p th:if="${!#strings.isEmpty(comentario)}">
+          <strong>Comentario:</strong> <span th:text="${comentario}"></span>
+        </p>
+      </div>
+
+      <a
+        class="button primary"
+        th:href="@{/productos}"
+        style="margin-top: 24px"
+      >
+        Seguir comprando
+      </a>
+    </main>
+  </body>
+</html>

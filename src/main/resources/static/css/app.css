@@ -479,6 +479,32 @@ label {
   overflow: hidden;
 }
 
+.cart-summary {
+  align-items: center;
+  background: var(--surface-container-lowest);
+  border-top: 1px solid var(--outline-variant);
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  padding: 24px;
+}
+
+.cart-summary span {
+  color: var(--on-surface-variant);
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.cart-summary strong {
+  color: var(--primary);
+  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
 .cart-row {
   align-items: center;
   border-bottom: 1px solid var(--outline-variant);
@@ -869,6 +895,11 @@ label {
 
   .cart-head {
     display: none;
+  }
+
+  .cart-summary {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
 

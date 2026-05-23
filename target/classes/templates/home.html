@@ -21,6 +21,9 @@
       <nav class="nav">
         <a class="active" th:href="@{/}">Inicio</a>
         <a th:href="@{/productos}">Catalogo</a>
+        <a class="cart-link" th:href="@{/carrito}">
+          Carrito <span th:text="${cantidadCarrito}">0</span>
+        </a>
       </nav>
     </header>
 
@@ -99,7 +102,11 @@
             </div>
             <div class="featured-info">
               <h3 th:text="${producto.nombre}">Producto</h3>
-              <p th:text="${#numbers.formatCurrency(producto.precio)}">$0.00</p>
+              <p
+                th:text="${'$' + #numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}"
+              >
+                $0.00
+              </p>
             </div>
           </article>
         </div>
